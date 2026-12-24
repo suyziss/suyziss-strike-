@@ -2,6 +2,7 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const BOT_SCENE := preload("res://scenes/bot.tscn")
+const MOBILE_HUD := preload("res://scenes/mobile_hud.tscn")
 
 var player: CharacterBody3D
 var bots: Array[CharacterBody3D] = []
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_spawn_player()
 	_spawn_bots()
 	_build_hud()
+	add_child(MOBILE_HUD.instantiate())
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
