@@ -20,6 +20,10 @@ func _ready() -> void:
 	add_to_group("player")
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenDrag and event.position.x > get_viewport().get_visible_rect().size.x * 0.35:
+		rotate_y(-event.relative.x * LOOK_SENSITIVITY)
+		head.rotate_x(-event.relative.y * LOOK_SENSITIVITY)
+		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * LOOK_SENSITIVITY)
 		head.rotate_x(-event.relative.y * LOOK_SENSITIVITY)
@@ -34,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	fire_cooldown = maxf(0.0, fire_cooldown - delta)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("jump")) and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
