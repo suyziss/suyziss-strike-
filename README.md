@@ -16,13 +16,13 @@ Suyziss Strike uses original maps, names, UI, characters, audio, and visual asse
 
 ## Current development status
 
-This repository is the source project. A commit is not a release build. Version 1.0.0 will only be considered ready after the complete gameplay loop, Android controls, bot behavior, audio, settings, performance profiles, and device testing are finished.
+The current source prototype has a playable offline round loop: plant the relay, survive or eliminate the defending bots, and win a best-of-13 match. The player has a rifle magazine, reserve ammunition, armor, and health; defenders fire back and can defuse an armed relay. Desktop keyboard/mouse and a basic Android touch HUD are included. This is not a release build: navigation, animation, audio, buying/economy, settings, and device performance still need production work and testing.
 
 ## Open in Godot
 
 1. Install Godot 4.x.
 2. Import this repository as a project (select `project.godot`).
 3. Press F6/F5 to run the main scene.
-4. Desktop controls: WASD to move, mouse to look, left mouse button to fire, Esc to release the mouse.
+4. Desktop controls: WASD to move, mouse to look, left mouse button to fire, R to reload, hold E at the site to plant, and Esc to release the mouse.
 
-Android export requires the Godot Android export templates and Android SDK/JDK configured in the editor.
+Android export requires the Godot Android export templates and Android SDK/JDK configured in the editor. On Android, use the on-screen movement/action buttons and swipe the right side of the screen to aim.
