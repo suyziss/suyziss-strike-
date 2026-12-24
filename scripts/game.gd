@@ -128,7 +128,7 @@ func _update_hud() -> void:
 func _update_relay(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
-	if player.global_position.distance_to(Vector3(0, 0, 12)) < 4.0 and Input.is_action_pressed("ui_accept"):
+	if player.global_position.distance_to(Vector3(0, 0, 12)) < 4.0 and Input.is_action_pressed("activate"):
 		relay_progress = minf(100.0, relay_progress + delta * 12.0)
 		if relay_progress >= 100.0:
 			_finish_round("ALPHA")
